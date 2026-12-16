@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Random member</title>
+		<style>
+			body { padding: 30px; margin: 0; font-family: serif; max-width: 900px; }
+			a { color: inherit; }
+			a:hover { text-decoration: underline; }
+		</style>
+	</head>
+	<body>
+		<h1>Random ring member</h1>
+		<p id="status">Picking a random member…</p>
+		<noscript>
+			<p>JavaScript is disabled, so here is the full member list:</p>
+			<ul>
+<!-- MEMBERS -->
+			</ul>
+		</noscript>
+		<script>
+			fetch('../sites.json')
+				.then(function (response) { return response.json(); })
+				.then(function (sites) {
+					if (sites.length > 0) {
+						var site = sites[Math.floor(Math.random() * sites.length)];
+						window.location.replace(site.url);
+					}
+				})
+				.catch(function () {
+					document.getElementById('status').textContent = 'Could not load the member list.';
+				});
+		</script>
+	</body>
+</html>

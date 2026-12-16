@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" id="rss">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="con" type="image/png" sizes="100x100" href="favicon.ico">
+		<link rel="apple-touch-icon" type="image/png" sizes="100x100" href="favicon.ico">
+		<title>Webring</title>
+	</head>
+	<body>
+		<ol id="icons">
+<!-- MEMBERS -->
+		</ol>
+		<footer>
+			<p class="readme">
+				This webring is an attempt to inspire artists &amp; developers to build personal websites and share traffic with each other.
+The ring will welcome 256 hand-crafted wikis and portfolios.
+			</p>
+			<p>
+				To add yourself to the ring, see the <a href="join/">join page</a>.<br />
+				Found a broken link, please <a href="join/#report">report it</a>.<br /><br />
+				<a href="#icons">Show icons</a> | <a href="#rss">Show rss</a><span class="hide"> | <a href="#">Hide Feeds</a></span> | <a href="random/">Random</a>
+			</p>
+			<img id="icon" src="icon.black.large.svg" alt="icon" width="300" height="300">
+		</footer>
+		<style>
+			:root { --color-alpha: white; --color-beta: black; }
+			body { padding: 0; margin: 0 0 0 0; background-color: var(--color-alpha); color: var(--color-beta); font-family: serif; max-width: 1024px; }
+			body a { color: var(--color-beta); text-decoration: none; }
+			body a:hover { background-color: var(--color-beta); color: var(--color-alpha); }
+			body a:before { content: '{'; }
+			body a:after { content: '}'; }
+			body > ol { margin: 30px; padding: 0px 30px 30px; column-count: 4; display: block; border-bottom: 2px solid var(--color-beta); }
+			body > ol > li { padding-right: 30px; }
+			body > ol > li img { display: none; margin: 5px; max-width: 88px; height: 31px; font-style: italic; overflow: hidden; }
+			body > ol > li a.rss { display: none; }
+			body > ol > li a:visited:before, body > ol > li a:visited:after { color: var(--color-alpha); }
+			body > footer { margin: 30px; }
+			body > footer > p { max-width: 600px; }
+			body > footer > p span.hide { display: none; }
+			body > footer > img { display: inline-block; width: 100px; height: auto; margin-bottom: -5px; margin-bottom: 30px; }
+			html:target li a.rss { background: var(--color-beta); color: var(--color-alpha); display: inline; }
+			body:target > footer > p > span.hide, html:target footer > p > span.hide { display: inline; }
+			#icons:target img, #icons:target picture { display: block; }
+			body > ol > li:target a { color: var(--color-alpha); }
+			body > ol > li:target { background: var(--color-beta); }
+			@media screen and (max-width: 800px) { body > ol { column-count: 2; } }
+			@media screen and (max-width: 600px) { body > ol { column-count: 1; } }
+			@media (prefers-color-scheme: dark) {
+				:root { --color-alpha: black; --color-beta: white; }
+				#icon { filter: invert(100%); }
+			}
+		</style>
+	</body>
+</html>
