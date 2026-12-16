@@ -1,7 +1,8 @@
 # Webring
 
-A personal webring for hand-crafted personal sites, based on [XXIIVV/webring](https://github.com/XXIIVV/webring) (MIT). The ring's aim is to inspire artists and developers to create and maintain their own personal websites and share traffic with each other.
+A webring for microsites and small tool pages, based on [XXIIVV/webring](https://github.com/XXIIVV/webring) (MIT). It is a throwback to the webrings of the past, because today's search engines will probably not find these pages. The ring will welcome 256 pages for small or single-page tools; they need not be hand-made, but the tools must be things you made intentionally.
 
+<!-- join:start -->
 ## Join the webring
 
 Members join by pull request. Add one file `_sites/<slug>.md` containing only front matter — no other file needs to change, so pull requests adding different sites do not conflict:
@@ -21,26 +22,19 @@ joined: 2026-12-16
 - Ring order is by `joined`; members who join on the same day go alphabetically by slug.
 - Submitting a pull request means adding a file; CI validates the front matter and rejects duplicate URLs.
 
-The built site shows each member in the same `index.html` list as XXIIVV's ring, with CSS-only icons/RSS toggles and dark mode, plus `webring.opml` for members with an RSS feed, `sites.json`, `/<slug>/prev/` and `/<slug>/next/` redirects, `/<slug>/embed/` widget pages, `/random/`, and `/join/`.
-
 ## Link back to the ring
 
-Nothing a member or visitor needs requires JavaScript. The default is a plain link with the ring icon. Replace `your-slug` with your filename slug; `<RING_URL>` is the published ring URL, filled in automatically in the built `README.md` and `/join/` page (locally it is `http://localhost:8000`).
+Nothing a member or visitor needs requires JavaScript. The default is a plain text link. Replace `your-slug` with your filename slug.
 
-Black icon for light backgrounds:
-
-```html
-<a href="<RING_URL>/#your-slug" target="_blank" rel="noopener">
-  <img src="<RING_URL>/icon.black.svg" alt="Webring" width="88" height="88">
-</a>
-```
-
-White icon for dark backgrounds:
+<!-- source:start -->
+`<RING_URL>` stands for the ring's published address; the ring's own `/join/` page shows these snippets with it filled in.
+<!-- source:end -->
 
 ```html
-<a href="<RING_URL>/#your-slug" target="_blank" rel="noopener">
-  <img src="<RING_URL>/icon.white.svg" alt="Webring" width="88" height="88">
-</a>
+<a href="<RING_URL>/#your-slug">webring</a>:
+<a href="<RING_URL>/your-slug/prev/">&larr; previous</a> &middot;
+<a href="<RING_URL>/random/">random</a> &middot;
+<a href="<RING_URL>/your-slug/next/">next &rarr;</a>
 ```
 
 ### Optional embed
@@ -52,6 +46,15 @@ Members who want a ring widget can use their pre-built embed page in an `<iframe
 ```
 
 It works with JavaScript off: prev and next are plain links to the redirect pages, and random links to `/random/`, which falls back to the full member list without JavaScript.
+
+## Report a problem
+
+Open an issue on the ring's repository if a member site is broken or its content is inappropriate, or if your own site has moved or closed.
+<!-- join:end -->
+
+## How it is built
+
+The built site shows each member in the same `index.html` list as XXIIVV's ring, with CSS-only icons/RSS toggles and dark mode, plus `webring.opml` for members with an RSS feed, `sites.json`, `/<slug>/prev/` and `/<slug>/next/` redirects, `/<slug>/embed/` widget pages, `/random/`, and `/join/`.
 
 The ring URL is never hard-coded: the build script accepts `--url` or `RING_URL` (defaulting to `http://localhost:8000`), and the Pages workflow injects the published URL (or a repository `RING_URL` variable when set).
 

@@ -5,36 +5,19 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Join the webring</title>
 		<style>
-			body { padding: 30px; margin: 0; font-family: serif; max-width: 760px; line-height: 1.5; }
-			a { color: inherit; }
-			pre { overflow-x: auto; padding: 12px; border: 1px solid currentColor; }
+			:root { --color-alpha: white; --color-beta: black; }
+			body { padding: 30px; margin: 0; background-color: var(--color-alpha); color: var(--color-beta); font-family: serif; max-width: 760px; line-height: 1.5; }
+			body a { color: var(--color-beta); text-decoration: none; }
+			body a:hover { background-color: var(--color-beta); color: var(--color-alpha); }
+			pre { overflow-x: auto; padding: 12px; border: 1px solid var(--color-beta); }
 			code { font-family: monospace; }
+			@media (prefers-color-scheme: dark) {
+				:root { --color-alpha: black; --color-beta: white; }
+			}
 		</style>
 	</head>
 	<body>
-		<h1>Join the webring</h1>
-		<p>Members join by pull request. Add one file named <code>_sites/&lt;slug&gt;.md</code> containing only front matter, for example:</p>
-		<pre><code>---
-url: https://example.com/
-title: Example
-lang: en
-joined: 2026-12-16
----</code></pre>
-		<p>The slug is the filename without <code>.md</code> and must use lowercase letters, digits and hyphens. <code>url</code>, <code>title</code> and <code>joined</code> are required; <code>rss</code> (feed URL), <code>button</code> (88x31 image URL) and <code>lang</code> (space-separated language codes) are optional. Ring order is by <code>joined</code>, then alphabetically by slug.</p>
-		<h2>Link back to the ring</h2>
-		<p>The default is a plain link with the ring icon; no JavaScript is needed. Replace <code>your-slug</code> with your filename slug. Black icon for light backgrounds:</p>
-		<pre><code>&lt;a href="{{RING_URL}}/#your-slug" target="_blank" rel="noopener"&gt;
-  &lt;img src="{{RING_URL}}/icon.black.svg" alt="Webring" width="88" height="88"&gt;
-&lt;/a&gt;</code></pre>
-		<p>White icon for dark backgrounds:</p>
-		<pre><code>&lt;a href="{{RING_URL}}/#your-slug" target="_blank" rel="noopener"&gt;
-  &lt;img src="{{RING_URL}}/icon.white.svg" alt="Webring" width="88" height="88"&gt;
-&lt;/a&gt;</code></pre>
-		<h2>Optional embed</h2>
-		<p>You can also include a pre-built widget with prev, random and next links. It needs no script of your own; the page is styled to fit this frame without resizing:</p>
-		<pre><code>&lt;iframe src="{{RING_URL}}/your-slug/embed/" title="Webring" width="260" height="24" style="border: 0"&gt;&lt;/iframe&gt;</code></pre>
-		<p>The embed works with JavaScript off: prev and next link to the redirect pages, and random falls back to the full member list.</p>
-		<h2 id="report">Report a problem</h2>
-		<p>Open an issue on the repository if a member site is broken or its content is inappropriate, or if your own site has moved or closed.</p>
+		<p><a href="../">&larr; Back to the ring</a></p>
+<!-- README -->
 	</body>
 </html>

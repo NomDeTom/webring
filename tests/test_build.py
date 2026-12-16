@@ -88,16 +88,20 @@ class BuildTests(unittest.TestCase):
                 encoding="utf-8"
             )
             self.assertIn("https://ring.example/base/#your-slug", join_page)
+            self.assertIn("https://ring.example/base/your-slug/next/", join_page)
+            self.assertNotIn("icon.", join_page)
+            # The join page is the README's join sections, rendered with the
+            # snippets shown as escaped code and the ring URL filled in.
             self.assertIn(
-                "https://ring.example/base/icon.black.svg", join_page
+                "src=&quot;https://ring.example/base/your-slug/embed/&quot;",
+                join_page,
             )
-            self.assertIn(
-                "https://ring.example/base/icon.white.svg", join_page
-            )
-            self.assertIn(
-                'src="https://ring.example/base/your-slug/embed/"', join_page
-            )
-            self.assertNotIn("{{RING_URL}}", join_page)
+            self.assertIn('<h2 id="report-a-problem">', join_page)
+            self.assertIn("<li><strong><code>slug</code></strong>", join_page)
+            self.assertNotIn("&lt;RING_URL&gt;", join_page)
+            self.assertNotIn("source:start", join_page)
+            self.assertNotIn("Local build", join_page)
+            self.assertIn("prefers-color-scheme: dark", join_page)
 
             for slug in ("nomdetom", "sqtactical", "t-miura"):
                 embed = (
@@ -114,17 +118,16 @@ class BuildTests(unittest.TestCase):
                 "https://ring.example/base/#your-slug", built_readme
             )
             self.assertIn(
-                "https://ring.example/base/icon.black.svg", built_readme
+                "https://ring.example/base/your-slug/prev/", built_readme
             )
-            self.assertIn(
-                "https://ring.example/base/icon.white.svg", built_readme
-            )
+            self.assertNotIn("icon.", built_readme)
             self.assertIn(
                 "https://ring.example/base/your-slug/embed/", built_readme
             )
             self.assertNotIn("<RING_URL>", built_readme)
+            self.assertNotIn("source:start", built_readme)
 
-            self.assertTrue((output / "favicon.ico").is_file())
+            self.assertFalse((output / "favicon.ico").exists())
             self.assertTrue((output / "404.html").is_file())
 
     def test_check_mode_does_not_create_output(self):

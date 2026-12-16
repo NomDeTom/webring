@@ -30,12 +30,8 @@ URL_FIELDS = ("url", "rss", "button")
 
 STATIC_FILES = (
     "404.html",
-    "favicon.ico",
-    "icon.black.large.svg",
-    "icon.black.svg",
-    "icon.white.svg",
 )
-STATIC_DIRS = ("links", "media")
+STATIC_DIRS = ("links",)
 
 
 class SiteError(Exception):
@@ -276,6 +272,80 @@ def render_member_list(sites):
     )
 
 
+JOIN_START = "<!-- join:start -->"
+JOIN_END = "<!-- join:end -->"
+SOURCE_ONLY_RE = re.compile(r"<!-- source:start -->.*?<!-- source:end -->\n?", re.S)
+INLINE_RE = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|<(https?://[^>\s]+)>")
+
+
+def readme_for_output(readme, ring_url):
+    """The README as published: placeholders filled, source-only notes removed."""
+    return SOURCE_ONLY_RE.sub("", readme).replace("<RING_URL>", ring_url)
+
+
+def render_inline(text):
+    parts = []
+    pos = 0
+    for match in INLINE_RE.finditer(text):
+        parts.append(escape(text[pos : match.start()]))
+        code, bold, label, href, auto = match.groups()
+        if code is not None:
+            parts.append("<code>%s</code>" % escape(code))
+        elif bold is not None:
+            parts.append("<strong>%s</strong>" % render_inline(bold))
+        elif label is not None:
+            parts.append('<a href="%s">%s</a>' % (escape(href), render_inline(label)))
+        else:
+            parts.append('<a href="%s">%s</a>' % (escape(auto), escape(auto)))
+        pos = match.end()
+    parts.append(escape(text[pos:]))
+    return "".join(parts)
+
+
+def render_markdown(text):
+    """Render the small Markdown subset the README's join sections use."""
+    out = []
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip() or line.lstrip().startswith("<!--"):
+            i += 1
+        elif line.startswith("```"):
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i += 1
+            out.append("<pre><code>%s</code></pre>" % escape("\n".join(code)))
+        elif line.startswith("#"):
+            level = len(line) - len(line.lstrip("#"))
+            title = line[level:].strip()
+            anchor = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            out.append('<h%d id="%s">%s</h%d>' % (level, anchor, render_inline(title), level))
+            i += 1
+        elif line.startswith("- "):
+            items = []
+            while i < len(lines) and lines[i].startswith("- "):
+                items.append("<li>%s</li>" % render_inline(lines[i][2:].strip()))
+                i += 1
+            out.append("<ul>\n%s\n</ul>" % "\n".join(items))
+        else:
+            para = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", "```", "- ", "<!--")):
+                para.append(lines[i].strip())
+                i += 1
+            out.append("<p>%s</p>" % render_inline(" ".join(para)))
+    return "\n".join(out)
+
+
+def render_join(readme, template):
+    start = readme.index(JOIN_START) + len(JOIN_START)
+    end = readme.index(JOIN_END)
+    return template.replace("<!-- README -->", render_markdown(readme[start:end]))
+
+
 def build(output, ring_url):
     sites = load_sites()
     if output.resolve() == ROOT or output.resolve() in ROOT.parents:
@@ -320,17 +390,15 @@ def build(output, ring_url):
         encoding="utf-8",
     )
 
+    readme = readme_for_output(
+        (ROOT / "README.md").read_text(encoding="utf-8"), ring_url
+    )
     join_dir = output / "join"
     join_dir.mkdir()
     (join_dir / "index.html").write_text(
-        templates["join.html"].replace("{{RING_URL}}", escape(ring_url)),
-        encoding="utf-8",
+        render_join(readme, templates["join.html"]), encoding="utf-8"
     )
-
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    (output / "README.md").write_text(
-        readme.replace("<RING_URL>", ring_url), encoding="utf-8"
-    )
+    (output / "README.md").write_text(readme, encoding="utf-8")
 
     for name in STATIC_FILES:
         if name == "404.html":
