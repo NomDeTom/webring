@@ -44,6 +44,9 @@ class BuildTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             index = (output / "index.html").read_text(encoding="utf-8")
+            # Three members: three columns, so the list is not left-heavy.
+            self.assertIn("column-count: 3;", index)
+            self.assertNotIn("{{COLUMNS", index)
             self.assertIn('<li id="nomdetom" data-lang="en">', index)
             self.assertIn('<li id="sqtactical" data-lang="es">', index)
             self.assertIn('<li id="t-miura" data-lang="en">', index)

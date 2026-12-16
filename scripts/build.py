@@ -199,7 +199,12 @@ def render_index(sites, template):
             )
         lines.append("\t\t\t</li>")
         entries.append("\n".join(lines))
-    return template.replace("<!-- MEMBERS -->", "\n".join(entries))
+    # Never more columns than members, so a short ring stays centred.
+    return (
+        template.replace("<!-- MEMBERS -->", "\n".join(entries))
+        .replace("{{COLUMNS}}", str(max(1, min(4, len(sites)))))
+        .replace("{{COLUMNS_NARROW}}", str(max(1, min(2, len(sites)))))
+    )
 
 
 def render_opml(sites):

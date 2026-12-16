@@ -24,30 +24,30 @@
 			</p>
 		</footer>
 		<style>
-			:root { --color-alpha: white; --color-beta: black; }
+			:root { --color-alpha: #f2f2f2; --color-beta: black; }
 			body { padding: 0; margin: 0 auto; background-color: var(--color-alpha); color: var(--color-beta); font-family: serif; max-width: 1024px; }
 			body a { color: var(--color-beta); text-decoration: none; }
 			body a:hover { background-color: var(--color-beta); color: var(--color-alpha); }
 			body a:before { content: '{'; }
 			body a:after { content: '}'; }
-			body > ol { margin: 30px; padding: 0px 30px 30px; column-count: 4; display: block; border-bottom: 2px solid var(--color-beta); }
-			body > ol > li { padding-right: 30px; }
+			body > ol { margin: 30px; padding: 0px 30px 30px; column-count: {{COLUMNS}}; display: block; border-bottom: 2px solid var(--color-beta); }
+			body > ol > li { padding: 0 15px; text-align: center; list-style-position: inside; }
 			body > ol > li img { display: none; margin: 5px; max-width: 88px; height: 31px; font-style: italic; overflow: hidden; }
 			body > ol > li a.rss { display: none; }
 			body > ol > li a:visited:before, body > ol > li a:visited:after { color: var(--color-alpha); }
 			body > footer { margin: 30px; }
-			body > h1 { margin: 40px 30px 10px; font-size: 2.6em; font-weight: normal; text-align: center; }
-			body > footer > p { max-width: 600px; margin-left: auto; margin-right: auto; }
+			body > h1 { margin: 40px 30px 50px; font-size: 2.6em; font-weight: normal; text-align: center; }
+			body > footer > p { max-width: 860px; margin-left: auto; margin-right: auto; }
 			body > footer > p span.hide { display: none; }
 			html:target li a.rss { background: var(--color-beta); color: var(--color-alpha); display: inline; }
 			body:target > footer > p > span.hide, html:target footer > p > span.hide { display: inline; }
 			#icons:target img, #icons:target picture { display: block; }
 			body > ol > li:target a { color: var(--color-alpha); }
 			body > ol > li:target { background: var(--color-beta); }
-			@media screen and (max-width: 800px) { body > ol { column-count: 2; } }
+			@media screen and (max-width: 800px) { body > ol { column-count: {{COLUMNS_NARROW}}; } }
 			@media screen and (max-width: 600px) { body > ol { column-count: 1; } }
 			@media (prefers-color-scheme: dark) {
-				:root { --color-alpha: black; --color-beta: white; }
+				:root { --color-alpha: #222222; --color-beta: white; }
 			}
 		</style>
 	</body>
